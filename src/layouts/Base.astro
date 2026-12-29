@@ -1,0 +1,112 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Methawin Klinkajohn | UX/UI Design Portfolio',
+  description = 'Portfolio of Methawin Klinkajohn, a UX/UI design student based in Bangkok.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global>
+      :root {
+        --text: #111111;
+        --muted: #666666;
+        --line: #e5e5e5;
+        --bg: #ffffff;
+        --panel: #f6f6f6;
+        --max: 760px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.65;
+        font-size: 17px;
+      }
+      a { color: inherit; }
+      .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+      header.site {
+        border-bottom: 1px solid var(--line);
+      }
+      header.site .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 20px;
+        padding-bottom: 20px;
+      }
+      header.site a.brand { font-weight: 700; text-decoration: none; }
+      header.site nav a { margin-left: 20px; text-decoration: none; color: var(--muted); }
+      header.site nav a:hover { color: var(--text); }
+      main { padding: 48px 0 80px; }
+      footer.site {
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 15px;
+        padding: 28px 0 40px;
+      }
+      h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 12px; }
+      h2 { font-size: 1.45rem; margin: 2.4rem 0 0.6rem; }
+      h3 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; }
+      ul { padding-left: 1.2rem; }
+      li { margin: 0.3rem 0; }
+      .ph {
+        background: var(--panel);
+        border: 1px dashed #bdbdbd;
+        color: var(--muted);
+        border-radius: 8px;
+        padding: 56px 16px;
+        text-align: center;
+        font-size: 15px;
+        margin: 1.2rem 0;
+      }
+      .todo {
+        background: #fff8e1;
+        border-left: 3px solid #f2b705;
+        padding: 10px 14px;
+        font-size: 15px;
+        margin: 1rem 0;
+      }
+      table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 15px; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">Methawin Klinkajohn</a>
+        <nav>
+          <a href="/#projects">Projects</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site">
+      <div class="wrap">© {new Date().getFullYear()} Methawin Klinkajohn</div>
+    </footer>
+  </body>
+</html>

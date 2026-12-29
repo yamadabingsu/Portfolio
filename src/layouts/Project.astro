@@ -1,0 +1,26 @@
+---
+import Base from './Base.astro';
+
+const { frontmatter } = Astro.props;
+const { title, summary, role, year, duration, tools, status } = frontmatter;
+---
+
+<Base title={`${title} | Methawin Klinkajohn`} description={summary}>
+  <p style="margin:0 0 20px"><a href="/#projects" style="color:#666;text-decoration:none">← All projects</a></p>
+  <h1>{title}</h1>
+  <p style="color:#666;margin:0 0 24px">{summary}</p>
+
+  <table>
+    <tbody>
+      {role && <tr><th>Role</th><td>{role}</td></tr>}
+      {year && <tr><th>Year</th><td>{year}</td></tr>}
+      {duration && <tr><th>Duration</th><td>{duration}</td></tr>}
+      {tools && <tr><th>Tools</th><td>{tools}</td></tr>}
+      {status && <tr><th>Status</th><td>{status}</td></tr>}
+    </tbody>
+  </table>
+
+  <article>
+    <slot />
+  </article>
+</Base>

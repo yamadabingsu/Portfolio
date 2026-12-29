@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+
+const modules = import.meta.glob('./projects/*.md', { eager: true });
+const projects = Object.entries(modules)
+  .map(([path, mod]) => {
+    const m = mod as any;
+    return {
+      url: m.url as string,
+      ...m.frontmatter,
+    };
+  })
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+---
+
+<Base>
+  <h1>Hi, I'm Methawin.</h1>
+  <p style="font-size:1.15rem;color:#444">
+    A UX/UI design student based in Bangkok. I design mobile apps, run UX audits, and design games,
+    with a background in project management.
+  </p>
+
+  <h2 id="projects">Projects</h2>
+  <div>
+    {
+      projects.map((p) => (
+        <a
+          href={p.url}
+          style="display:block;text-decoration:none;border:1px solid #e5e5e5;border-radius:10px;padding:18px 20px;margin:14px 0"
+        >
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <strong>{p.title}</strong>
+            <span style="color:#666;font-size:15px">{p.year}</span>
+          </div>
+          <div style="color:#555;margin-top:4px">{p.summary}</div>
+          {p.status && <div style="color:#888;font-size:14px;margin-top:8px">{p.status}</div>}
+        </a>
+      ))
+    }
+  </div>
+
+  <h2 id="about">About</h2>
+  <p>
+    I'm a third-year student in Computer Innovation for Communication at Srinakharinwirot University.
+    I work in Figma and Canva, and I'm interested in user research, accessibility, and designing
+    products that bring people together.
+  </p>
+  <p>
+    Outside of coursework, I'm a project manager and coordinator at House of Equity, a youth
+    advocacy group, where I led the design of a gender equity board game.
+  </p>
+
+  <h2 id="contact">Contact</h2>
+  <p>
+    <a href="mailto:methawin.kj@gmail.com">methawin.kj@gmail.com</a>
+  </p>
+</Base>
