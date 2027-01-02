@@ -1,57 +1,153 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site, activities } from '../data/site';
 
 const modules = import.meta.glob('./projects/*.md', { eager: true });
 const projects = Object.entries(modules)
   .map(([path, mod]) => {
     const m = mod as any;
-    return {
-      url: m.url as string,
-      ...m.frontmatter,
-    };
+    return { url: m.url as string, ...m.frontmatter };
   })
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+const num = (i: number) => String(i + 1).padStart(2, '0');
+
+const contacts = [
+  site.phone && { label: 'Phone', href: `tel:${site.phone}`, text: site.phone },
+  site.email && { label: 'Email', href: `mailto:${site.email}`, text: site.email },
+  site.linkedin && { label: 'LinkedIn', href: site.linkedin, text: 'LinkedIn' },
+  site.github && { label: 'GitHub', href: site.github, text: 'GitHub' },
+].filter(Boolean) as { label: string; href: string; text: string }[];
 ---
 
-<Base>
-  <h1>Hi, I'm Methawin.</h1>
-  <p style="font-size:1.15rem;color:#444">
-    A UX/UI design student based in Bangkok. I design mobile apps, run UX audits, and design games,
-    with a background in project management.
-  </p>
-
-  <h2 id="projects">Projects</h2>
-  <div>
-    {
-      projects.map((p) => (
-        <a
-          href={p.url}
-          style="display:block;text-decoration:none;border:1px solid #e5e5e5;border-radius:10px;padding:18px 20px;margin:14px 0"
-        >
-          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <strong>{p.title}</strong>
-            <span style="color:#666;font-size:15px">{p.year}</span>
-          </div>
-          <div style="color:#555;margin-top:4px">{p.summary}</div>
-          {p.status && <div style="color:#888;font-size:14px;margin-top:8px">{p.status}</div>}
-        </a>
-      ))
+<Base wide>
+  <style>
+    .cover {
+      min-height: 56vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #444;
     }
-  </div>
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    section.first { border-top: 0; }
+    .eyebrow { margin: 0; color: var(--muted); }
+    .lead { font-size: 1.15rem; color: #444; max-width: 640px; }
+    .contacts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 28px; }
+    .contacts a { color: var(--muted); }
+    .contacts a:hover { color: var(--text); }
+    .resume { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .resume h2 { margin-top: 0; }
+    .resume h3 { margin: 0 0 2px; }
+    .resume .meta { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+    .resume .block { margin-bottom: 36px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      text-decoration: none;
+      min-height: 220px;
+    }
+    a.card:hover { border-color: #999; }
+    .card .n { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .card strong { line-height: 1.3; }
+    .card .sub { color: #555; font-size: 15px; margin-top: 8px; }
+    .card .status { color: #888; font-size: 13px; margin-top: auto; padding-top: 14px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) {
+      .resume { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
 
-  <h2 id="about">About</h2>
-  <p>
-    I'm a third-year student in Computer Innovation for Communication at Srinakharinwirot University.
-    I work in Figma and Canva, and I'm interested in user research, accessibility, and designing
-    products that bring people together.
-  </p>
-  <p>
-    Outside of coursework, I'm a project manager and coordinator at House of Equity, a youth
-    advocacy group, where I led the design of a gender equity board game.
-  </p>
+  <div class="cover">Portfolio</div>
 
-  <h2 id="contact">Contact</h2>
-  <p>
-    <a href="mailto:methawin.kj@gmail.com">methawin.kj@gmail.com</a>
-  </p>
+  <section class="first" id="intro">
+    <p class="eyebrow">Hello, I'm</p>
+    <h1>{site.name}</h1>
+    <p class="lead">
+      A UX/UI design student based in Bangkok. I design mobile apps, run UX audits, and design
+      games, with a background in project management.
+    </p>
+    <div class="contacts" id="contact">
+      {contacts.map((c) => <a href={c.href}>{c.text}</a>)}
+    </div>
+  </section>
+
+  <section id="resume">
+    <div class="resume">
+      <div>
+        <div class="block">
+          <h2>Education</h2>
+          <h3>Srinakharinwirot University</h3>
+          <p class="meta">College of Social Communication Innovation (COSCI) · 2024 - present</p>
+          <p style="margin:0">Bachelor of Arts, Major in Computer Innovation for Communication</p>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h2>Experience</h2>
+          <h3>Project Manager &amp; Project Coordinator</h3>
+          <p class="meta">House of Equity, Youth Advocacy · February 2026 - present</p>
+          <h3>Administration Officer</h3>
+          <p class="meta">NICE FINE WORK CO., LTD. · October 2023 - March 2024</p>
+        </div>
+        <div class="block">
+          <h2>Activities</h2>
+          <ul style="margin:0">
+            {activities.map((a) => <li>{a.title}</li>)}
+          </ul>
+        </div>
+        <div class="block">
+          <h2>Skills</h2>
+          <p style="margin:0 0 6px"><strong>Design:</strong> Figma, Canva, Blender</p>
+          <p style="margin:0 0 6px">
+            <strong>Research:</strong> user interviews, test cases &amp; usability tasks, accessibility
+            (a11y) checks, issue logging
+          </p>
+          <p style="margin:0 0 6px"><strong>Other:</strong> project management</p>
+          <p style="margin:0"><strong>Languages:</strong> Thai (native), English (TOEIC 905)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 style="margin-top:0">Projects</h2>
+    <div class="grid">
+      {
+        projects.map((p, i) => (
+          <a class="card" href={p.url}>
+            <div class="n">{num(i)}</div>
+            <strong>{p.title}</strong>
+            <div class="sub">{p.summary}</div>
+            <div class="status">{p.year}{p.status ? ` · ${p.status}` : ''}</div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="activities">
+    <h2 style="margin-top:0">Activities</h2>
+    <div class="grid">
+      {
+        activities.map((a, i) => (
+          <div class="card">
+            <div class="n">{num(i)}</div>
+            <strong>{a.title}</strong>
+            <div class="sub">{a.role}</div>
+            <div class="sub">{a.text}</div>
+            <div class="status">{a.date}</div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
 </Base>
